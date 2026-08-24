@@ -12,9 +12,7 @@ def main():
     model = WhisperModel("small", device="cpu", compute_type="int8")
     voice = PiperVoice.load("pt_BR-faber-medium.onnx")
     llm = Llama(
-        model_path="C:/Users/airto/.lmstudio/models/lmstudio-community/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
-        # n_gpu_layers=-1, # Uncomment to use GPU acceleration
-        # seed=1337, # Uncomment to set a specific seed
+        model_path="CAMINHO_MODELO",
         n_ctx=2048,
         verbose=False,
     )
