@@ -24,6 +24,5 @@ explicit = true
 
 [tool.uv.sources]
 llama-cpp-python = [
-  { index = "llama-cpp-cuda-wheels", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
-  { index = "pypi", marker = "sys_platform == 'darwin'", sdist = true }
+  { index = "llama-cpp-cuda-wheels", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }
 ]
