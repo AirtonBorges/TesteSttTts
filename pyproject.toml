@@ -3,7 +3,7 @@ name = "teste-tts-stt"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11,<3.13" # ⚠️ Alterado para compatibilidade com os binários de GPU
+requires-python = ">=3.11,<3.13"
 dependencies = [
     "faster-whisper>=1.2.1",
     "numpy>=2.1.0",
@@ -25,6 +25,5 @@ explicit = true
 [tool.uv.sources]
 llama-cpp-python = [
   { index = "llama-cpp-cuda-wheels", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
-  { registry = "https://pypi.org", marker = "sys_platform == 'darwin'", sdist = true }
+  { index = "pypi", marker = "sys_platform == 'darwin'", sdist = true }
 ]
-
