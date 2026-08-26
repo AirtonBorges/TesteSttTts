@@ -25,5 +25,6 @@ explicit = true
 [tool.uv.sources]
 llama-cpp-python = [
   { index = "llama-cpp-cuda-wheels", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
-  { registry = "https://pypi.org", marker = "sys_platform == 'darwin'" }
+  { registry = "https://pypi.org", marker = "sys_platform == 'darwin'", sdist = true }
 ]
+
