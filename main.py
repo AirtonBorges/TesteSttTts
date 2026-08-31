@@ -23,16 +23,6 @@ logging.basicConfig(filename='myapp.log',
     level=logging.INFO
 )
 
-# def main():
-#     logging.basicConfig(filename='myapp.log',
-#  level=logging.INFO)
-#     logger.info('Started')
-#     mylib.do_something()
-#     logger.info('Finished')
-
-# if __name__ == '__main__':
-#     main()
-    
 def main():
     # Inicaliza os modelos
     logger.info('Carregando whisper')
@@ -112,9 +102,12 @@ def main():
                 {
                     "role": "system",
                     "content": "Você está rodando localmente em um script Python. "
-                    "Responda em português, sem pontuação, com uma frase curta, "
-                    "pois sua resposta será falada por um modelo TTS. "
+                    "Responda em português."
+                    "Sua resposta será falada por um modelo TTS. adicione pontuações onde necessário, e adicione silabas nas siglas"
                     "Se o input parecer sem sentido, diga apenas não entendi pode repetir. "
+                    "Informações sobre o curso de engenharia da computação da univali: "
+                    "A Univali oferece o curso de Engenharia de Computação no Campus Professor Edison Villela, em Itajaí (SC), na modalidade presencial, com aulas no período matutino/integral, duração de 10 semestres e carga horária total de 3.750 horas. O curso tem conceito 4 no MEC e nota 4 no ENADE, e forma profissionais com sólida base em engenharia e computação, aptos a atuar de forma ética no desenvolvimento de sistemas computacionais e embarcados, controle de processos, automação e integração entre software e hardware. O corpo docente conta com experiência profissional e qualificação acadêmica, e o curso se integra a programas de pós-graduação como especialização e mestrado na área. Os alunos têm acesso a laboratórios de ensino e pesquisa, participam de projetos interdisciplinares com outros cursos e com a comunidade, e podem transformar projetos pessoais em negócios por meio do Uniinova. O curso ainda oferece aulas de inglês gratuitas e desconto para quem estuda no Univali Idiomas."
+                    "A mensalidade mínima é de R$ 829,20 e a sugerida é de R$ 1.769,44, com referência ao período 2026/1. A coordenação do curso é feita por Felipe Viel, com sede na Rua Uruguai, 458, Centro, Itajaí, e contato pelo telefone (47) 3341-7987 ou pelo e-mail engcomp@univali.br. O curso está vinculado à Escola Politécnica da universidade, que reúne as áreas Ambiental, Tecnologias de Comunicação e Informação, Engenharias e Design."
                     "Não repita o que foi dito.",
                 },
                 {
@@ -122,14 +115,14 @@ def main():
                     "content": texto,
                 }
             ],
-            max_tokens=256,
+            max_tokens=2048,
         )
         logger.info('Finalizada completion (resposta)')
 
         print("====== Resposta ======")
         audio_chunks = []
         
-        message = ai_response["choices"][0]["message"]["content"]
+        message = ai_response["choices"][0]["message"]["content"] # type: ignore
         
         
         print(f"Resposta: {message}")
