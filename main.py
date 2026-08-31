@@ -6,6 +6,14 @@ from scipy.io.wavfile import write
 import wave
 import logging
 from piper import PiperVoice
+from config import (
+    LLM_GPU_LAYERS,
+    LLM_MODEL_PATH,
+    PIPER_MODEL_PATH,
+    STT_COMPUTE_TYPE,
+    STT_DEVICE,
+    WHISPER_MODEL_PATH,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -31,23 +39,26 @@ def main():
     
     model = WhisperModel(
         "small",
-        device="cuda",
-        compute_type="float16",
-        download_root="./modelos",
+        device=STT_DEVICE,
+        compute_type=STT_COMPUTE_TYPE,
+        download_root=str(WHISPER_MODEL_PATH),
     )
     
     logger.info('Finalizado whisper')
 
     logger.info('Carregando piper')
-    voice = PiperVoice.load("pt_BR-faber-medium.onnx")
+    voice = PiperVoice.load(str(PIPER_MODEL_PATH))
     logger.info('Finalizado piper')
     
     # separar essa parte para outro núcleo
     logger.info('Carregando modelo')
     llm = Llama(
-        model_path="modelos/gemma-4-E4B-it-Q4_0.gguf",
-        n_ctx=2048,
-        n_gpu_layers=-1,
+        model_path=str(LLM_MODEL_PATH),
+        # O Gemma 4 usa bastante memória no cache SWA. Começamos com uma
+        # configuração conservadora para evitar falha do backend Metal.
+        n_ctx=1024,
+        n_batch=128,
+        n_gpu_layers=LLM_GPU_LAYERS,
         verbose=False,
     )
     logger.info('Finalizado modelo')
@@ -99,15 +110,19 @@ def main():
         ai_response = llm.create_chat_completion(
             messages=[
                 {
-                    "role": "user",
-                    "content": texto,
+                    "role": "system",
+                    "content": "Você está rodando localmente em um script Python. "
+                    "Responda em português, sem pontuação, com uma frase curta, "
+                    "pois sua resposta será falada por um modelo TTS. "
+                    "Se o input parecer sem sentido, diga apenas não entendi pode repetir. "
+                    "Não repita o que foi dito.",
                 },
                 {
-                    "role": "system",
-                    "content": f"Você está rodando localmente, numa maquina windows em um script python. não gere pontuação, você vai gerar uma frase que vai ser falada por um modelo de tts. Se o input parecer sem sentido, apenas fale algo como 'não entendi, pode repetir?'. erros de gramatica simples podem ter sentido ainda, entao pode continuar a resposta. Nao repita o que foi dito"
+                    "role": "user",
+                    "content": texto,
                 }
             ],
-            max_tokens=4096,
+            max_tokens=256,
         )
         logger.info('Finalizada completion (resposta)')
 
